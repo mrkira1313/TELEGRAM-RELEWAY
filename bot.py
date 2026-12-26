@@ -259,7 +259,7 @@ async def send_content_card(chat_id: int, cid: int):
         InlineKeyboardButton(text=f"👎 {dislikes}", callback_data=f"dislike:{cid}"),
         InlineKeyboardButton(text="❤️ Saqlash", callback_data=f"fav:{cid}")
     ])
-    rows.append([InlineKeyboardButton(text="📤 Ulashish", url=f"https://t.me/share/url?url={share_link}&text={nom}")])
+    rows.append([InlineKeyboardButton(text="📤 Ulashish", url={share_link}")])
     kb = InlineKeyboardMarkup(inline_keyboard=rows)
     if rasm and rasm != "none":
         await bot.send_photo(chat_id, rasm, caption=caption, reply_markup=kb)
